@@ -1,0 +1,47 @@
+cabal-version:      3.4
+name:               Aoc2025
+version:            0.1.0.0
+-- synopsis:
+-- description:
+homepage:           https://github.com/benley/adventofcode
+license:            MIT
+-- license-file:       LICENSE
+author:             Benjamin Staffin
+maintainer:         benley@gmail.com
+-- copyright:
+build-type:         Simple
+extra-doc-files:    CHANGELOG.md
+-- extra-source-files:
+
+data-dir: data
+
+common deps
+    default-language: GHC2021
+    default-extensions: OverloadedStrings
+    ghc-options: -Wall -Wmissing-home-modules
+    build-depends:
+        base
+      -- , text
+      -- , containers
+      -- , text-icu
+      -- , text-regex-replace
+
+executable app
+    import: deps
+    main-is: Main.hs
+    hs-source-dirs: app
+    build-depends: Aoc2025
+
+library
+    import: deps
+    hs-source-dirs: src
+    exposed-modules:
+        D1
+        -- D2
+        -- D3
+        -- D4
+        -- D5
+    other-modules:
+        Paths_Aoc2025
+    autogen-modules:
+        Paths_Aoc2025

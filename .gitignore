@@ -1,10 +1,17 @@
 *.pyc
 *.o
 *.hi
+*.hie
+*.dyn_o
+*.dyn_hi
 dist/
 .cabal-sandbox/
 dist-newstyle/
+cabal.project.local
+cabal.project.local~
+.ghc.environment.*
 TAGS
 bazel-*
 *~
 .direnv
+Aoc2026/data/

@@ -1,0 +1,52 @@
+cabal-version:      3.4
+name:               Aoc2026
+version:            0.1.0.0
+homepage:           https://github.com/benley/adventofcode
+license:            MIT
+author:             Benjamin Staffin
+maintainer:         benley@gmail.com
+build-type:         Simple
+
+data-dir:           data
+
+common deps
+    default-language:   GHC2021
+    default-extensions: OverloadedStrings
+    ghc-options:        -Wall -Wmissing-home-modules
+    build-depends:
+        base
+      , containers
+      , megaparsec
+      , mtl
+      , split
+      , text
+      , unordered-containers
+      , vector
+
+executable app
+    import:         deps
+    main-is:        Main.hs
+    hs-source-dirs: app
+    build-depends:  Aoc2026
+
+library
+    import:         deps
+    hs-source-dirs: src
+    exposed-modules:
+        Common
+        D1
+        D2
+        D3
+        D4
+        D5
+        D6
+        D7
+        D8
+        D9
+        D10
+        D11
+        D12
+    other-modules:
+        Paths_Aoc2026
+    autogen-modules:
+        Paths_Aoc2026

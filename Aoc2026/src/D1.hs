@@ -11,5 +11,10 @@ getInput = map read . lines <$> readInput "day01-input.txt"
 
 runD1 :: IO ()
 runD1 = do
+  d <- M.toList . histogram <$> getInput
+
   putStr "Part 1: "
-  print . product . map fst . take 3 . sortOn (Down . snd) . M.toList . histogram =<< getInput
+  print $ (product . map fst . take 3 . sortOn (Down . snd)) d
+
+  putStr "Part 2: "
+  print $ (product . map fst . take 3 . sortOn snd) d

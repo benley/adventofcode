@@ -22,10 +22,9 @@ part2 xs = part1 (unfoldr step ('r', histogram xs))
 
 -- | non-recursive part2 step so we can use unfold
 step :: (Char, M.Map Char Int) -> Maybe (Char, (Char, M.Map Char Int))
-step (x, h) =
-  case bestNext x h of
-    Just x' -> Just (x', (x', decrement x' h))
-    Nothing -> Nothing
+step (x, h) = do
+  x' <- bestNext x h
+  pure (x', (x', decrement x' h))
 
 -- | Decrement a value by 1, dropping the key when it reaches 0
 decrement :: Char -> M.Map Char Int -> M.Map Char Int

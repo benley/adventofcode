@@ -1,7 +1,7 @@
-module D2 where
+module D2 (runD2) where
 
 import Common (histogram, readInput, strip)
-import Data.List ( find )
+import Data.List ( find, unfoldr )
 import Data.Map.Strict qualified as M
 
 getInput :: IO [Char]
@@ -18,14 +18,14 @@ part1 xs = sum $ zipWith distance ('r':xs) xs
 
 -- | Get the highest distance possible using the collection of chars from xs
 part2 :: [Char] -> Int
-part2 xs = part1 (order 'r' (histogram xs))
+part2 xs = part1 (unfoldr step ('r', histogram xs))
 
--- | Generate the sequence for part 2
-order :: Char -> M.Map Char Int -> [Char]
-order x h =
+-- | non-recursive part2 step so we can use unfold
+step :: (Char, M.Map Char Int) -> Maybe (Char, (Char, M.Map Char Int))
+step (x, h) =
   case bestNext x h of
-    Just x' -> x' : order x' (decrement x' h)
-    Nothing -> []
+    Just x' -> Just (x', (x', decrement x' h))
+    Nothing -> Nothing
 
 -- | Decrement a value by 1, dropping the key when it reaches 0
 decrement :: Char -> M.Map Char Int -> M.Map Char Int

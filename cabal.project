@@ -1,2 +1,5 @@
 packages:
   Aoc2026
+
+-- this seems like it might already be the default?
+test-show-details: direct

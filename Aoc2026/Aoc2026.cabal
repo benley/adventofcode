@@ -50,3 +50,15 @@ library
         Paths_Aoc2026
     autogen-modules:
         Paths_Aoc2026
+
+test-suite tests
+    import:         deps
+    type:           exitcode-stdio-1.0
+    main-is:        Spec.hs
+    hs-source-dirs: test
+    other-modules:
+        D3Spec
+    build-tool-depends: hspec-discover:hspec-discover
+    build-depends:
+        Aoc2026
+      , hspec

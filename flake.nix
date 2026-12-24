@@ -14,6 +14,7 @@
 
         ghcWithAocDeps = haskellPackages.ghcWithPackages (ps: with ps; [
           containers
+          hspec
           megaparsec
           mtl
           split
@@ -27,6 +28,7 @@
             ghcWithAocDeps
             haskellPackages.cabal-install
             haskellPackages.haskell-language-server
+            haskellPackages.hspec-discover
             pkgs.ghcid
           ];
         };

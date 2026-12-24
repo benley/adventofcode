@@ -1,5 +1,5 @@
 {-# LANGUAGE MultilineStrings #-}
-module D3 (runD3, runTests) where
+module D3 (runD3, checkAll) where
 
 import Common ( readInput )
 import Data.List ( (!?) )
@@ -40,72 +40,3 @@ runD3 = do
   g <- getInput
   putStr "Part 1: "
   print $ checkAll g
-
-tests :: [(Int, [String])]
-tests =
-  [ (1, test1)
-  , (2, test2)
-  , (2, test2_2)
-  , (5, test5)
-  , (30, test30)
-  ]
-
-
-runTests :: IO ()
-runTests = mapM_ check tests
-  where check (expected, g) = do
-          let actual = checkAll g
-          if actual == expected
-            then putStrLn ("PASS (" ++ show expected ++ ")")
-            else putStrLn ("FAIL: expected " ++ show expected ++ ", got " ++ show actual)
-
-test1 :: [String]
-test1 = lines
-  """
-  #...#
-  .....
-  .....
-  .....
-  #...#
-  """
-
-test2 :: [String]
-test2 = lines
-  """
-  #..#
-  .##.
-  .##.
-  #..#
-  """
-
-test2_2 :: [String]
-test2_2 = lines
-  """
-  #...#..
-  .......
-  ..#...#
-  .......
-  #...#..
-  .......
-  ..#...#
-  """
-
-test5 :: [String]
-test5 = lines
-  """
-  #.#.#
-  .....
-  #.#.#
-  .....
-  #.#.#
-  """
-
-test30 :: [String]
-test30 = lines
-  """
-  #####
-  #####
-  #####
-  #####
-  #####
-  """

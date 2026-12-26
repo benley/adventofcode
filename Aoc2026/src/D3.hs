@@ -27,7 +27,7 @@ checkAllAt :: (Int, Int) -> [String] -> Int
 checkAllAt (x, y) g = do
   let width = maybe 0 length (g !? 0)
       sizes = [1 .. (width - 1)]
-  length $ filter id [checkSquare (x, y) n g | n <- sizes]
+  length $ filter (\n -> checkSquare (x, y) n g) sizes
 
 -- | Check if a square of size n exists, starting from coordinate (x, y)
 -- | and looking right + down
@@ -66,10 +66,10 @@ checkAllRotatedAt (x1, y1) g = do
       xRange = [x1+1 .. width-1]
       yRange = [y1   .. height-1]
       candidates = [(x2, y2) | x2 <- xRange, y2 <- yRange]
-  length $ filter id $ map (\(x2, y2) -> checkSquareRotatedAt (x1, y1) (x2, y2) g) candidates
+  length $ filter (\(x2, y2) -> checkSquareRotatedAt (x1, y1) (x2, y2) g) candidates
 
 -- | Check if a square exists with given top-left and top-right corners,
--- | where top-right is not above top-left
+-- | with the expectation that top-right is not above top-left
 checkSquareRotatedAt :: (Int, Int) -> (Int, Int) -> [String] -> Bool
 checkSquareRotatedAt (x1, y1) (x2, y2) g =
   let a = x2 - x1

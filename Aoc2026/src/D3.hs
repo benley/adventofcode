@@ -13,52 +13,41 @@ import Data.List ( (!?) )
 getInput :: IO [String]
 getInput = lines <$> readInput "day03-input.txt"
 
--- | Count how many squares exist in g (grid aligned)
+-- | Count how many grid-aligned squares exist in g (part 1)
 checkAll :: [String] -> Int
-checkAll g =
+checkAll = checkAllWith checkAllAt
+
+-- | Count how many squares in g, including rotation (part 2)
+checkAllRotated :: [String] -> Int
+checkAllRotated = checkAllWith checkAllRotatedAt
+
+type SquareCounter = (Int, Int) -> [String] -> Int
+
+checkAllWith :: SquareCounter -> [String] -> Int
+checkAllWith f g =
   let height = length g
       width = maybe 0 length (g !? 0)
       coords = [(x, y) | x <- [0..(width - 1)], y <- [0..(height - 1)]]
-  in sum $ map (\(x, y) -> checkAllAt (x, y) g) coords
+  in sum $ map (\(x, y) -> f (x, y) g) coords
 
 -- | Count how many squares exist in g with top-left corner at (x, y)
-checkAllAt :: (Int, Int) -> [String] -> Int
+checkAllAt :: SquareCounter
 checkAllAt (x, y) g =
   let width = maybe 0 length (g !? 0)
       sizes = [1 .. (width - 1)]
-  in length $ filter (\n -> checkSquare (x, y) n g) sizes
+  in length $ filter (\n -> checkSquareAt (x, y) n g) sizes
 
 -- | Check if a square of size n exists, starting from coordinate (x, y)
 -- | and looking right + down
-checkSquare :: (Int, Int) -> Int -> [String] -> Bool
-checkSquare (x, y) n g =
+checkSquareAt :: (Int, Int) -> Int -> [String] -> Bool
+checkSquareAt (x, y) n g =
   all ((== Just '#') . at g)
     [ (x, y),     (x + n, y)
     , (x, y + n), (x + n, y + n)
     ]
 
--- | Lookup a (x, y) coordinate in a 2d grid
-at :: [String] -> (Int, Int) -> Maybe Char
-at g (x, y) = g !? y >>= (!? x)
-
-runD3 :: IO ()
-runD3 = do
-  g <- getInput
-  putStr "Part 1: "
-  print $ checkAll g
-  putStr "Part 2: "
-  print $ checkAllRotated g
-
--- | Count how many squares in g, including rotation
-checkAllRotated :: [String] -> Int
-checkAllRotated g =
-  let height = length g
-      width = maybe 0 length (g !? 0)
-      coords = [(x, y) | x <- [0..(width - 1)], y <- [0..(height - 1)]]
-  in sum $ map (\(x, y) -> checkAllRotatedAt (x, y) g) coords
-
 -- | Count squares from (x, y) with clockwise rotation 0 to <90 degrees
-checkAllRotatedAt :: (Int, Int) -> [String] -> Int
+checkAllRotatedAt :: SquareCounter
 checkAllRotatedAt (x1, y1) g =
   let width = maybe 0 length (g !? 0)
       height = length g
@@ -77,3 +66,13 @@ checkSquareRotatedAt (x1, y1) (x2, y2) g =
     [ (x1,   y1),   (x1+a, y1+b)
     , (x1-b, y1+a), (x2-b, y2+a)
     ]
+
+-- | Lookup a (x, y) coordinate in a 2d grid
+at :: [String] -> (Int, Int) -> Maybe Char
+at g (x, y) = g !? y >>= (!? x)
+
+runD3 :: IO ()
+runD3 = do
+  g <- getInput
+  putStrLn $ "Part 1: " ++ show (checkAll g)
+  putStrLn $ "Part 2: " ++ show (checkAllRotated g)

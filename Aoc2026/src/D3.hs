@@ -1,4 +1,3 @@
-{-# LANGUAGE MultilineStrings #-}
 module D3
   ( runD3
   , checkAll
@@ -16,18 +15,18 @@ getInput = lines <$> readInput "day03-input.txt"
 
 -- | Count how many squares exist in g (grid aligned)
 checkAll :: [String] -> Int
-checkAll g = do
+checkAll g =
   let height = length g
       width = maybe 0 length (g !? 0)
       coords = [(x, y) | x <- [0..(width - 1)], y <- [0..(height - 1)]]
-  sum $ map (\(x, y) -> checkAllAt (x, y) g) coords
+  in sum $ map (\(x, y) -> checkAllAt (x, y) g) coords
 
 -- | Count how many squares exist in g with top-left corner at (x, y)
 checkAllAt :: (Int, Int) -> [String] -> Int
-checkAllAt (x, y) g = do
+checkAllAt (x, y) g =
   let width = maybe 0 length (g !? 0)
       sizes = [1 .. (width - 1)]
-  length $ filter (\n -> checkSquare (x, y) n g) sizes
+  in length $ filter (\n -> checkSquare (x, y) n g) sizes
 
 -- | Check if a square of size n exists, starting from coordinate (x, y)
 -- | and looking right + down
@@ -52,21 +51,21 @@ runD3 = do
 
 -- | Count how many squares in g, including rotation
 checkAllRotated :: [String] -> Int
-checkAllRotated g = do
+checkAllRotated g =
   let height = length g
       width = maybe 0 length (g !? 0)
       coords = [(x, y) | x <- [0..(width - 1)], y <- [0..(height - 1)]]
-  sum $ map (\(x, y) -> checkAllRotatedAt (x, y) g) coords
+  in sum $ map (\(x, y) -> checkAllRotatedAt (x, y) g) coords
 
 -- | Count squares from (x, y) with clockwise rotation 0 to <90 degrees
 checkAllRotatedAt :: (Int, Int) -> [String] -> Int
-checkAllRotatedAt (x1, y1) g = do
+checkAllRotatedAt (x1, y1) g =
   let width = maybe 0 length (g !? 0)
       height = length g
       xRange = [x1+1 .. width-1]
       yRange = [y1   .. height-1]
       candidates = [(x2, y2) | x2 <- xRange, y2 <- yRange]
-  length $ filter (\(x2, y2) -> checkSquareRotatedAt (x1, y1) (x2, y2) g) candidates
+  in length $ filter (\(x2, y2) -> checkSquareRotatedAt (x1, y1) (x2, y2) g) candidates
 
 -- | Check if a square exists with given top-left and top-right corners,
 -- | with the expectation that top-right is not above top-left

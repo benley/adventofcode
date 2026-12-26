@@ -58,6 +58,7 @@ test-suite tests
     hs-source-dirs: test
     other-modules:
         D3Spec
+        D5Spec
     build-tool-depends: hspec-discover:hspec-discover
     build-depends:
         Aoc2026

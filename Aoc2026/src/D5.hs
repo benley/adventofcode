@@ -44,8 +44,23 @@ runButton state Bksp          = state `div` 10
 runCombo :: [Button] -> Int
 runCombo = foldl' runButton 0
 
+-- | For part 2: find all values reachable from a starting set, limited to 4 digits
+-- | (assuming no negative starting values, and no buttons that can produce them)
+allReachableFrom :: S.Set Int -> S.Set Int
+allReachableFrom seen =
+  -- It would be more efficient to avoid repetition by recursing with a frontier
+  -- set (standard BFS pattern, I guess)
+  let nextsOne n = filter (<= 9999) (map (runButton n) buttons)
+      nexts = S.fromList $ concatMap nextsOne seen
+      seen' = S.union seen nexts
+  in if seen == seen' then seen else allReachableFrom seen'
+
 runD5 :: IO ()
 runD5 = do
+  -- Part 1: sum of all values reachable in at most 3 button presses
+  -- (actually exactly 3, but it works out the same for this set of buttons)
   let buttonCombos = replicateM 3 buttons
       nums = S.fromList (map runCombo buttonCombos)
   putStrLn $ "Part 1: " ++ show (sum nums)
+  -- Part 2: sum of all values reachable in any number of button presses, up to 4 digits
+  putStrLn $ "Part 2: " ++ show (sum $ allReachableFrom (S.singleton 0))
